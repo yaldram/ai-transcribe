@@ -1,0 +1,29 @@
+# Main Poetry configuration section
+[tool.poetry]
+name = "audio-transcribe"             
+version = "0.1.0"                      
+description = "Transcribe .mp3 files using ibm-granite/granite-speech-3.3-8b hosted on replicate."                 
+authors = ["Arsalan Yaldram"]         
+readme = "README.md"                
+packages = [                           # What to include when building
+    { include = "src" },
+    { include = "config" }
+]
+
+# Dependencies section (like package.json dependencies)
+[tool.poetry.dependencies]
+python = "^3.9"
+replicate = "^1.0.7"
+pydub = "^0.25.1"
+boto3 = "^1.40.55"
+python-dotenv = "^1.1.1"
+ffmpeg-python = "^0.2.0"
+requests = "^2.31.0" 
+
+[tool.poetry.scripts]
+transcribe = "src.main:main"
+
+# Build system (like telling npm how to build)
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
